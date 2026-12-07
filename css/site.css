@@ -1,0 +1,493 @@
+/* Rózsa Apartman, Alsóörs: shared styles for every page.
+   Sections: 1 fonts · 2 tokens · 3 base · 4 layout helpers · 5 header · 6 hero
+   7 sections · 8 rooms · 9 garden · 10 lake & gallery · 11 inquiry · 12 dialog
+   13 footer · 14 sub-pages (FAQ, privacy) · 15 motion */
+
+/* 1 ─ Fonts (self-hosted variable fonts, latin + latin-ext for ő/ű) */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/bricolage-grotesque-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url("../assets/fonts/figtree-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* 2 ─ Tokens: the materials of the house and garden */
+:root {
+  --plaster: #ecb144;        /* sun-washed ochre limewash */
+  --plaster-deep: #d9962a;
+  --plaster-pale: #f6d58e;
+  --paver: #a8432a;          /* terracotta paving: the action colour */
+  --paver-deep: #84301c;
+  --paver-light: #c9643f;
+  --leaf: #1f3a26;           /* deep garden green */
+  --leaf-soft: #2d5236;
+  --pool: #37b6b4;           /* pool turquoise */
+  --pool-deep: #1d8583;
+  --lime: #fdfcf7;           /* limewash white, form faces only */
+  --ink: #2a1a0e;            /* warm ink brown */
+  --ink-soft: #5a3f27;
+  --on-leaf: #f8efd9;
+  --on-leaf-soft: #d8cfb4;
+
+  --font-display: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  --font-text: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --step--1: clamp(0.85rem, 0.82rem + 0.15vw, 0.95rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.5vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --step-3: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+  --step-4: clamp(2.75rem, 1.8rem + 4.6vw, 5.75rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2.5rem;
+  --space-5: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+
+  --radius: 6px;
+  --shadow: 0 10px 30px -12px rgba(42, 26, 14, 0.45);
+  --wrap: 1200px;
+  --header-h: 72px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* herringbone paving: chevron rows of terracotta bricks */
+  --pavers: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e9c48f'/%3E%3Cg fill='%23a8432a'%3E%3Crect x='-143.5' y='-47.5' width='15' height='7'/%3E%3Crect x='-135.5' y='-39.5' width='15' height='7'/%3E%3Crect x='-127.5' y='-31.5' width='15' height='7'/%3E%3Crect x='-119.5' y='-23.5' width='15' height='7'/%3E%3Crect x='-111.5' y='-15.5' width='15' height='7'/%3E%3Crect x='-103.5' y='-7.5' width='15' height='7'/%3E%3Crect x='-95.5' y='0.5' width='15' height='7'/%3E%3Crect x='-87.5' y='8.5' width='15' height='7'/%3E%3Crect x='-79.5' y='16.5' width='15' height='7'/%3E%3Crect x='-71.5' y='24.5' width='15' height='7'/%3E%3Crect x='-63.5' y='32.5' width='15' height='7'/%3E%3Crect x='-55.5' y='40.5' width='15' height='7'/%3E%3Crect x='-47.5' y='48.5' width='15' height='7'/%3E%3Crect x='-39.5' y='56.5' width='15' height='7'/%3E%3Crect x='-31.5' y='64.5' width='15' height='7'/%3E%3Crect x='-23.5' y='72.5' width='15' height='7'/%3E%3Crect x='-111.5' y='-47.5' width='15' height='7'/%3E%3Crect x='-103.5' y='-39.5' width='15' height='7'/%3E%3Crect x='-95.5' y='-31.5' width='15' height='7'/%3E%3Crect x='-87.5' y='-23.5' width='15' height='7'/%3E%3Crect x='-79.5' y='-15.5' width='15' height='7'/%3E%3Crect x='-71.5' y='-7.5' width='15' height='7'/%3E%3Crect x='-63.5' y='0.5' width='15' height='7'/%3E%3Crect x='-55.5' y='8.5' width='15' height='7'/%3E%3Crect x='-47.5' y='16.5' width='15' height='7'/%3E%3Crect x='-39.5' y='24.5' width='15' height='7'/%3E%3Crect x='-31.5' y='32.5' width='15' height='7'/%3E%3Crect x='-23.5' y='40.5' width='15' height='7'/%3E%3Crect x='-15.5' y='48.5' width='15' height='7'/%3E%3Crect x='-7.5' y='56.5' width='15' height='7'/%3E%3Crect x='0.5' y='64.5' width='15' height='7'/%3E%3Crect x='8.5' y='72.5' width='15' height='7'/%3E%3Crect x='-79.5' y='-47.5' width='15' height='7'/%3E%3Crect x='-71.5' y='-39.5' width='15' height='7'/%3E%3Crect x='-63.5' y='-31.5' width='15' height='7'/%3E%3Crect x='-55.5' y='-23.5' width='15' height='7'/%3E%3Crect x='-47.5' y='-15.5' width='15' height='7'/%3E%3Crect x='-39.5' y='-7.5' width='15' height='7'/%3E%3Crect x='-31.5' y='0.5' width='15' height='7'/%3E%3Crect x='-23.5' y='8.5' width='15' height='7'/%3E%3Crect x='-15.5' y='16.5' width='15' height='7'/%3E%3Crect x='-7.5' y='24.5' width='15' height='7'/%3E%3Crect x='0.5' y='32.5' width='15' height='7'/%3E%3Crect x='8.5' y='40.5' width='15' height='7'/%3E%3Crect x='16.5' y='48.5' width='15' height='7'/%3E%3Crect x='24.5' y='56.5' width='15' height='7'/%3E%3Crect x='32.5' y='64.5' width='15' height='7'/%3E%3Crect x='40.5' y='72.5' width='15' height='7'/%3E%3Crect x='-47.5' y='-47.5' width='15' height='7'/%3E%3Crect x='-39.5' y='-39.5' width='15' height='7'/%3E%3Crect x='-31.5' y='-31.5' width='15' height='7'/%3E%3Crect x='-23.5' y='-23.5' width='15' height='7'/%3E%3Crect x='-15.5' y='-15.5' width='15' height='7'/%3E%3Crect x='-7.5' y='-7.5' width='15' height='7'/%3E%3Crect x='0.5' y='0.5' width='15' height='7'/%3E%3Crect x='8.5' y='8.5' width='15' height='7'/%3E%3Crect x='16.5' y='16.5' width='15' height='7'/%3E%3Crect x='24.5' y='24.5' width='15' height='7'/%3E%3Crect x='32.5' y='32.5' width='15' height='7'/%3E%3Crect x='40.5' y='40.5' width='15' height='7'/%3E%3Crect x='48.5' y='48.5' width='15' height='7'/%3E%3Crect x='56.5' y='56.5' width='15' height='7'/%3E%3Crect x='64.5' y='64.5' width='15' height='7'/%3E%3Crect x='72.5' y='72.5' width='15' height='7'/%3E%3Crect x='-15.5' y='-47.5' width='15' height='7'/%3E%3Crect x='-7.5' y='-39.5' width='15' height='7'/%3E%3Crect x='0.5' y='-31.5' width='15' height='7'/%3E%3Crect x='8.5' y='-23.5' width='15' height='7'/%3E%3Crect x='16.5' y='-15.5' width='15' height='7'/%3E%3Crect x='24.5' y='-7.5' width='15' height='7'/%3E%3Crect x='32.5' y='0.5' width='15' height='7'/%3E%3Crect x='40.5' y='8.5' width='15' height='7'/%3E%3Crect x='48.5' y='16.5' width='15' height='7'/%3E%3Crect x='56.5' y='24.5' width='15' height='7'/%3E%3Crect x='64.5' y='32.5' width='15' height='7'/%3E%3Crect x='72.5' y='40.5' width='15' height='7'/%3E%3Crect x='80.5' y='48.5' width='15' height='7'/%3E%3Crect x='88.5' y='56.5' width='15' height='7'/%3E%3Crect x='96.5' y='64.5' width='15' height='7'/%3E%3Crect x='104.5' y='72.5' width='15' height='7'/%3E%3Crect x='16.5' y='-47.5' width='15' height='7'/%3E%3Crect x='24.5' y='-39.5' width='15' height='7'/%3E%3Crect x='32.5' y='-31.5' width='15' height='7'/%3E%3Crect x='40.5' y='-23.5' width='15' height='7'/%3E%3Crect x='48.5' y='-15.5' width='15' height='7'/%3E%3Crect x='56.5' y='-7.5' width='15' height='7'/%3E%3Crect x='64.5' y='0.5' width='15' height='7'/%3E%3Crect x='72.5' y='8.5' width='15' height='7'/%3E%3Crect x='80.5' y='16.5' width='15' height='7'/%3E%3Crect x='88.5' y='24.5' width='15' height='7'/%3E%3Crect x='96.5' y='32.5' width='15' height='7'/%3E%3Crect x='104.5' y='40.5' width='15' height='7'/%3E%3Crect x='112.5' y='48.5' width='15' height='7'/%3E%3Crect x='120.5' y='56.5' width='15' height='7'/%3E%3Crect x='128.5' y='64.5' width='15' height='7'/%3E%3Crect x='136.5' y='72.5' width='15' height='7'/%3E%3Crect x='48.5' y='-47.5' width='15' height='7'/%3E%3Crect x='56.5' y='-39.5' width='15' height='7'/%3E%3Crect x='64.5' y='-31.5' width='15' height='7'/%3E%3Crect x='72.5' y='-23.5' width='15' height='7'/%3E%3Crect x='80.5' y='-15.5' width='15' height='7'/%3E%3Crect x='88.5' y='-7.5' width='15' height='7'/%3E%3Crect x='96.5' y='0.5' width='15' height='7'/%3E%3Crect x='104.5' y='8.5' width='15' height='7'/%3E%3Crect x='112.5' y='16.5' width='15' height='7'/%3E%3Crect x='120.5' y='24.5' width='15' height='7'/%3E%3Crect x='128.5' y='32.5' width='15' height='7'/%3E%3Crect x='136.5' y='40.5' width='15' height='7'/%3E%3Crect x='144.5' y='48.5' width='15' height='7'/%3E%3Crect x='152.5' y='56.5' width='15' height='7'/%3E%3Crect x='160.5' y='64.5' width='15' height='7'/%3E%3Crect x='168.5' y='72.5' width='15' height='7'/%3E%3C/g%3E%3Cg fill='%23c4623c'%3E%3Crect x='-143.5' y='-39.5' width='7' height='15'/%3E%3Crect x='-135.5' y='-31.5' width='7' height='15'/%3E%3Crect x='-127.5' y='-23.5' width='7' height='15'/%3E%3Crect x='-119.5' y='-15.5' width='7' height='15'/%3E%3Crect x='-111.5' y='-7.5' width='7' height='15'/%3E%3Crect x='-103.5' y='0.5' width='7' height='15'/%3E%3Crect x='-95.5' y='8.5' width='7' height='15'/%3E%3Crect x='-87.5' y='16.5' width='7' height='15'/%3E%3Crect x='-79.5' y='24.5' width='7' height='15'/%3E%3Crect x='-71.5' y='32.5' width='7' height='15'/%3E%3Crect x='-63.5' y='40.5' width='7' height='15'/%3E%3Crect x='-55.5' y='48.5' width='7' height='15'/%3E%3Crect x='-47.5' y='56.5' width='7' height='15'/%3E%3Crect x='-39.5' y='64.5' width='7' height='15'/%3E%3Crect x='-31.5' y='72.5' width='7' height='15'/%3E%3Crect x='-23.5' y='80.5' width='7' height='15'/%3E%3Crect x='-111.5' y='-39.5' width='7' height='15'/%3E%3Crect x='-103.5' y='-31.5' width='7' height='15'/%3E%3Crect x='-95.5' y='-23.5' width='7' height='15'/%3E%3Crect x='-87.5' y='-15.5' width='7' height='15'/%3E%3Crect x='-79.5' y='-7.5' width='7' height='15'/%3E%3Crect x='-71.5' y='0.5' width='7' height='15'/%3E%3Crect x='-63.5' y='8.5' width='7' height='15'/%3E%3Crect x='-55.5' y='16.5' width='7' height='15'/%3E%3Crect x='-47.5' y='24.5' width='7' height='15'/%3E%3Crect x='-39.5' y='32.5' width='7' height='15'/%3E%3Crect x='-31.5' y='40.5' width='7' height='15'/%3E%3Crect x='-23.5' y='48.5' width='7' height='15'/%3E%3Crect x='-15.5' y='56.5' width='7' height='15'/%3E%3Crect x='-7.5' y='64.5' width='7' height='15'/%3E%3Crect x='0.5' y='72.5' width='7' height='15'/%3E%3Crect x='8.5' y='80.5' width='7' height='15'/%3E%3Crect x='-79.5' y='-39.5' width='7' height='15'/%3E%3Crect x='-71.5' y='-31.5' width='7' height='15'/%3E%3Crect x='-63.5' y='-23.5' width='7' height='15'/%3E%3Crect x='-55.5' y='-15.5' width='7' height='15'/%3E%3Crect x='-47.5' y='-7.5' width='7' height='15'/%3E%3Crect x='-39.5' y='0.5' width='7' height='15'/%3E%3Crect x='-31.5' y='8.5' width='7' height='15'/%3E%3Crect x='-23.5' y='16.5' width='7' height='15'/%3E%3Crect x='-15.5' y='24.5' width='7' height='15'/%3E%3Crect x='-7.5' y='32.5' width='7' height='15'/%3E%3Crect x='0.5' y='40.5' width='7' height='15'/%3E%3Crect x='8.5' y='48.5' width='7' height='15'/%3E%3Crect x='16.5' y='56.5' width='7' height='15'/%3E%3Crect x='24.5' y='64.5' width='7' height='15'/%3E%3Crect x='32.5' y='72.5' width='7' height='15'/%3E%3Crect x='40.5' y='80.5' width='7' height='15'/%3E%3Crect x='-47.5' y='-39.5' width='7' height='15'/%3E%3Crect x='-39.5' y='-31.5' width='7' height='15'/%3E%3Crect x='-31.5' y='-23.5' width='7' height='15'/%3E%3Crect x='-23.5' y='-15.5' width='7' height='15'/%3E%3Crect x='-15.5' y='-7.5' width='7' height='15'/%3E%3Crect x='-7.5' y='0.5' width='7' height='15'/%3E%3Crect x='0.5' y='8.5' width='7' height='15'/%3E%3Crect x='8.5' y='16.5' width='7' height='15'/%3E%3Crect x='16.5' y='24.5' width='7' height='15'/%3E%3Crect x='24.5' y='32.5' width='7' height='15'/%3E%3Crect x='32.5' y='40.5' width='7' height='15'/%3E%3Crect x='40.5' y='48.5' width='7' height='15'/%3E%3Crect x='48.5' y='56.5' width='7' height='15'/%3E%3Crect x='56.5' y='64.5' width='7' height='15'/%3E%3Crect x='64.5' y='72.5' width='7' height='15'/%3E%3Crect x='72.5' y='80.5' width='7' height='15'/%3E%3Crect x='-15.5' y='-39.5' width='7' height='15'/%3E%3Crect x='-7.5' y='-31.5' width='7' height='15'/%3E%3Crect x='0.5' y='-23.5' width='7' height='15'/%3E%3Crect x='8.5' y='-15.5' width='7' height='15'/%3E%3Crect x='16.5' y='-7.5' width='7' height='15'/%3E%3Crect x='24.5' y='0.5' width='7' height='15'/%3E%3Crect x='32.5' y='8.5' width='7' height='15'/%3E%3Crect x='40.5' y='16.5' width='7' height='15'/%3E%3Crect x='48.5' y='24.5' width='7' height='15'/%3E%3Crect x='56.5' y='32.5' width='7' height='15'/%3E%3Crect x='64.5' y='40.5' width='7' height='15'/%3E%3Crect x='72.5' y='48.5' width='7' height='15'/%3E%3Crect x='80.5' y='56.5' width='7' height='15'/%3E%3Crect x='88.5' y='64.5' width='7' height='15'/%3E%3Crect x='96.5' y='72.5' width='7' height='15'/%3E%3Crect x='104.5' y='80.5' width='7' height='15'/%3E%3Crect x='16.5' y='-39.5' width='7' height='15'/%3E%3Crect x='24.5' y='-31.5' width='7' height='15'/%3E%3Crect x='32.5' y='-23.5' width='7' height='15'/%3E%3Crect x='40.5' y='-15.5' width='7' height='15'/%3E%3Crect x='48.5' y='-7.5' width='7' height='15'/%3E%3Crect x='56.5' y='0.5' width='7' height='15'/%3E%3Crect x='64.5' y='8.5' width='7' height='15'/%3E%3Crect x='72.5' y='16.5' width='7' height='15'/%3E%3Crect x='80.5' y='24.5' width='7' height='15'/%3E%3Crect x='88.5' y='32.5' width='7' height='15'/%3E%3Crect x='96.5' y='40.5' width='7' height='15'/%3E%3Crect x='104.5' y='48.5' width='7' height='15'/%3E%3Crect x='112.5' y='56.5' width='7' height='15'/%3E%3Crect x='120.5' y='64.5' width='7' height='15'/%3E%3Crect x='128.5' y='72.5' width='7' height='15'/%3E%3Crect x='136.5' y='80.5' width='7' height='15'/%3E%3Crect x='48.5' y='-39.5' width='7' height='15'/%3E%3Crect x='56.5' y='-31.5' width='7' height='15'/%3E%3Crect x='64.5' y='-23.5' width='7' height='15'/%3E%3Crect x='72.5' y='-15.5' width='7' height='15'/%3E%3Crect x='80.5' y='-7.5' width='7' height='15'/%3E%3Crect x='88.5' y='0.5' width='7' height='15'/%3E%3Crect x='96.5' y='8.5' width='7' height='15'/%3E%3Crect x='104.5' y='16.5' width='7' height='15'/%3E%3Crect x='112.5' y='24.5' width='7' height='15'/%3E%3Crect x='120.5' y='32.5' width='7' height='15'/%3E%3Crect x='128.5' y='40.5' width='7' height='15'/%3E%3Crect x='136.5' y='48.5' width='7' height='15'/%3E%3Crect x='144.5' y='56.5' width='7' height='15'/%3E%3Crect x='152.5' y='64.5' width='7' height='15'/%3E%3Crect x='160.5' y='72.5' width='7' height='15'/%3E%3Crect x='168.5' y='80.5' width='7' height='15'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* 3 ─ Base */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100%; }
+body {
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--plaster-pale);
+  text-rendering: optimizeLegibility;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; font-weight: 800; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-1); line-height: 1.2; letter-spacing: -0.01em; }
+p { text-wrap: pretty; }
+ul[role="list"] { list-style: none; padding: 0; }
+::selection { background: var(--paver); color: var(--lime); }
+:focus-visible { outline: 3px solid var(--paver); outline-offset: 3px; border-radius: 2px; }
+.on-dark :focus-visible { outline-color: var(--plaster); }
+html { scrollbar-color: var(--paver) var(--plaster-pale); }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: absolute; left: var(--space-2); top: -100px; z-index: 100;
+  background: var(--ink); color: var(--lime); padding: 0.6rem 1rem; border-radius: var(--radius);
+}
+.skip-link:focus { top: var(--space-2); }
+
+/* 4 ─ Layout helpers and shared components */
+.wrap { width: min(100% - 2.5rem, var(--wrap)); margin-inline: auto; }
+.section { padding-block: var(--space-5); }
+.section-head { max-width: 46rem; margin-bottom: var(--space-4); }
+.section-head p { margin-top: var(--space-2); font-size: var(--step-1); line-height: 1.45; max-width: 40ch; }
+.pavers { height: 48px; background: var(--pavers) 0 0 / 48px 48px repeat; box-shadow: inset 0 6px 8px -6px rgba(42, 26, 14, 0.35), inset 0 -6px 8px -6px rgba(42, 26, 14, 0.35); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 48px; padding: 0.7rem 1.4rem;
+  border: 2px solid var(--paver); border-radius: 999px;
+  background: var(--paver); color: var(--lime);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: 0;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 0 6px 16px -8px rgba(132, 48, 28, 0.7);
+  transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
+}
+.btn:hover { background: var(--paver-deep); border-color: var(--paver-deep); transform: translateY(-1px); text-decoration: none; }
+.btn:active { transform: translateY(0); }
+.btn--ghost { background: transparent; color: var(--ink); box-shadow: none; border-color: currentColor; }
+.btn--ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+.btn--small { min-height: 40px; padding: 0.45rem 1rem; font-size: 0.95rem; }
+.btn[disabled] { opacity: 0.6; cursor: progress; transform: none; }
+
+/* street plate: the house's own enamel sign, rose + "Vörösmarty u. 19" */
+.house-plate {
+  display: inline-flex; align-items: center; gap: 0.75rem; align-self: flex-start;
+  padding: 0.55rem 1.1rem 0.55rem 0.8rem; background: var(--lime); color: var(--paver);
+  border: 2px solid var(--paver); border-radius: 0.6rem;
+  box-shadow: inset 0 0 0 4px var(--lime), inset 0 0 0 5.5px var(--paver), 0 8px 18px -8px rgba(42, 26, 14, 0.55);
+}
+.house-plate .brand-mark { width: 38px; height: 40px; }
+.house-plate b { font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1; letter-spacing: -0.03em; }
+.house-plate small { display: block; font-family: var(--font-display); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.2; }
+
+/* enamel house-number plate: the signature of each room */
+.plate {
+  display: inline-grid; place-items: center;
+  min-width: 3.6em; padding: 0.15em 0.55em;
+  background: var(--lime); color: var(--paver);
+  border: 2px solid var(--paver); border-radius: 0.5em;
+  box-shadow: inset 0 0 0 3px var(--lime), inset 0 0 0 4px var(--paver), 0 4px 10px -4px rgba(42, 26, 14, 0.5);
+  font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em;
+}
+
+.icon { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 5 ─ Header */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(246, 213, 142, 0.95);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid rgba(42, 26, 14, 0.12);
+}
+.site-header .wrap { display: flex; align-items: center; gap: var(--space-3); min-height: var(--header-h); }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; margin-right: auto; }
+.brand-mark {
+  width: 34px; height: 36px; background: var(--paver);
+  -webkit-mask: url("../images/tabLogo.png") center / contain no-repeat;
+  mask: url("../images/tabLogo.png") center / contain no-repeat;
+}
+.brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; letter-spacing: -0.02em; line-height: 1; }
+.brand-name small { display: block; font-family: var(--font-text); font-weight: 500; font-size: 0.78rem; letter-spacing: 0.02em; color: var(--ink-soft); margin-top: 3px; }
+.nav-list { display: flex; align-items: center; gap: var(--space-3); list-style: none; padding: 0; }
+.nav-list a { text-decoration: none; font-weight: 500; padding-block: 0.4rem; white-space: nowrap; }
+.nav-list a:not(.btn):hover { text-decoration: underline; text-decoration-color: var(--paver); text-decoration-thickness: 2px; }
+.lang { display: inline-flex; border: 1.5px solid rgba(42, 26, 14, 0.35); border-radius: 999px; overflow: hidden; font-size: 0.85rem; font-weight: 600; }
+.lang a, .lang span { padding: 0.3rem 0.65rem; text-decoration: none; }
+.lang [aria-current="true"] { background: var(--ink); color: var(--lime); }
+.nav-toggle {
+  display: none; align-items: center; gap: 0.4rem; min-height: 44px; padding: 0 0.9rem;
+  border: 1.5px solid rgba(42, 26, 14, 0.4); border-radius: 999px; background: transparent; cursor: pointer; font-weight: 600;
+}
+.nav-toggle .bars { width: 18px; height: 12px; position: relative; border-block: 2px solid currentColor; }
+.nav-toggle .bars::after { content: ""; position: absolute; left: 0; right: 0; top: 3px; border-top: 2px solid currentColor; }
+
+@media (max-width: 1100px) {
+  .nav-toggle { display: inline-flex; }
+  .site-nav { position: absolute; inset: var(--header-h) 0 auto 0; background: var(--plaster-pale); border-bottom: 1px solid rgba(42, 26, 14, 0.15); box-shadow: var(--shadow); display: none; }
+  .site-nav.is-open { display: block; }
+  .nav-list { flex-direction: column; align-items: stretch; gap: 0; padding: var(--space-1) 1.25rem var(--space-3); }
+  .nav-list li { border-bottom: 1px solid rgba(42, 26, 14, 0.1); }
+  .nav-list li:last-child { border: 0; padding-top: var(--space-2); }
+  .nav-list a { display: block; padding: 0.85rem 0; font-size: 1.1rem; }
+  .nav-list .lang { align-self: flex-start; margin-block: var(--space-2); }
+  .nav-list .lang a, .nav-list .lang span { padding: 0.5rem 1rem; font-size: 1rem; }
+  .nav-list .btn { display: flex; width: 100%; }
+  .header-cta { display: inline-flex; }
+}
+@media (min-width: 1101px) { .header-cta { display: none; } }
+@media (max-width: 480px) {
+  .site-header .wrap { gap: 0.5rem; }
+  .brand-name { font-size: 1.1rem; }
+  .brand-name small { display: none; }
+  .brand-mark { width: 28px; height: 30px; }
+  .nav-toggle { padding: 0 0.7rem; }
+  .header-cta { white-space: nowrap; font-size: 0.88rem; padding-inline: 0.8rem; }
+  .nav-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+}
+
+/* 6 ─ Hero: garden photo + ochre plaster panel with the working inquiry starter */
+.hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(360px, 1fr); min-height: min(calc(100svh - var(--header-h)), 860px); background: var(--plaster); }
+.hero-photo { position: relative; overflow: hidden; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 60%; }
+.hero-panel {
+  display: flex; flex-direction: column; justify-content: center; gap: var(--space-3);
+  padding: var(--space-4) clamp(1.25rem, 4vw, 3.5rem);
+  background:
+    radial-gradient(120% 80% at 100% 0%, rgba(255, 236, 180, 0.55), transparent 60%),
+    var(--plaster);
+}
+.hero h1 { font-size: var(--step-4); letter-spacing: -0.035em; line-height: 0.92; }
+.hero-lede { font-size: var(--step-1); line-height: 1.4; max-width: 30ch; }
+.facts { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; }
+.facts li {
+  padding: 0.3rem 0.75rem; border-radius: 999px;
+  background: rgba(255, 250, 240, 0.55); border: 1px solid rgba(42, 26, 14, 0.18);
+  font-size: 0.92rem; font-weight: 600;
+}
+.facts strong { font-family: var(--font-display); font-weight: 800; color: var(--paver-deep); }
+.starter {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem;
+  background: var(--lime); padding: var(--space-2); border-radius: 10px; box-shadow: var(--shadow);
+}
+.starter label { display: grid; gap: 0.2rem; font-size: 0.8rem; font-weight: 600; color: var(--ink-soft); }
+.starter input { width: 100%; min-height: 44px; padding: 0.4rem 0.5rem; border: 1.5px solid rgba(42, 26, 14, 0.3); border-radius: var(--radius); background: #fff; }
+.starter .field-wide { grid-column: span 2; }
+.starter .btn { grid-column: 1 / -1; }
+.hero-call { font-size: 0.95rem; }
+.hero-cta { display: none; align-self: flex-start; }
+.hero-call a { font-weight: 700; white-space: nowrap; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: 0; }
+  .hero-photo { aspect-ratio: 4 / 3; max-height: 34svh; width: 100%; }
+  .hero-panel { padding-block: var(--space-4) var(--space-4); }
+  .hero h1 { font-size: clamp(2.6rem, 11vw, 4rem); }
+}
+@media (max-width: 600px) {
+  .starter { display: none; }
+  .hero-cta { display: inline-flex; order: 1; }
+  .hero-panel .facts { order: 2; }
+  .hero-call { order: 3; }
+  .hero-photo { max-height: 28svh; }
+  .hero-panel { gap: var(--space-2); padding-block: var(--space-3); }
+  .hero-panel .house-plate b { font-size: 1.9rem; }
+  .hero-panel .house-plate .brand-mark { width: 30px; height: 32px; }
+}
+
+/* 7 ─ Section grounds */
+.ground-plaster { background: var(--plaster); }
+.ground-leaf { background: var(--leaf); color: var(--on-leaf); }
+.ground-pool { background: var(--pool); }
+.ground-pale { background: var(--plaster-pale); }
+
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-4) var(--space-5); align-items: center; }
+.about-text h2 { margin-bottom: var(--space-3); }
+.about-text p + p { margin-top: var(--space-2); }
+.about-text p { max-width: 62ch; }
+.about-photos { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--space-2); }
+.about-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); }
+.about-photos img:first-child { grid-row: span 2; aspect-ratio: 3 / 4; }
+.about-photos img:not(:first-child) { aspect-ratio: 4 / 3; }
+@media (max-width: 860px) { .about { grid-template-columns: 1fr; } }
+
+/* 8 ─ Rooms on the garden-green ground */
+.rooms .section-head p { color: var(--on-leaf-soft); }
+.rooms-note { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-bottom: var(--space-4); padding: var(--space-2) 0; border-block: 1px solid rgba(248, 239, 217, 0.2); color: var(--on-leaf); font-size: 0.95rem; }
+.rooms-note strong { font-family: var(--font-display); }
+.rooms-note span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.room-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: var(--space-4) var(--space-3); list-style: none; padding: 0; }
+.room { display: flex; flex-direction: column; }
+.room-photo {
+  position: relative; display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
+  border-radius: var(--radius); overflow: hidden; background: var(--leaf-soft); aspect-ratio: 4 / 3;
+}
+.room-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+.room-photo:hover img { transform: scale(1.04); }
+.room-photo .count {
+  position: absolute; right: 0.6rem; bottom: 0.6rem; display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.25rem 0.6rem; border-radius: 999px; background: rgba(31, 58, 38, 0.85); color: var(--on-leaf); font-size: 0.85rem; font-weight: 600;
+}
+.room .plate { position: relative; margin-top: -2rem; margin-left: 0.9rem; align-self: flex-start; z-index: 1; }
+.room h3 { margin-top: 0.8rem; font-size: 1.35rem; }
+.room-beds { margin-top: 0.35rem; font-weight: 600; color: var(--plaster-pale); }
+.room-extras { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; margin-top: 0.4rem; list-style: none; padding: 0; color: var(--on-leaf-soft); font-size: 0.93rem; }
+.room-extras li { display: inline-flex; align-items: center; gap: 0.35rem; }
+.room-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: auto; padding-top: var(--space-2); }
+.room-actions .btn--ghost { color: var(--on-leaf); }
+.room-actions .btn--ghost:hover { background: var(--on-leaf); color: var(--leaf); border-color: var(--on-leaf); }
+.room-details { display: none; }
+
+/* 9 ─ Garden & wellness: photo-led facility mosaic */
+.garden-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: 200px; gap: var(--space-2); list-style: none; padding: 0; }
+.garden-item { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--plaster-deep); grid-column: span 2; }
+.garden-item.is-wide { grid-column: span 4; grid-row: span 2; }
+.garden-item.is-tall { grid-row: span 2; }
+.garden-item figure { height: 100%; }
+.garden-item img { width: 100%; height: 100%; object-fit: cover; }
+.garden-item figcaption {
+  position: absolute; left: 0.75rem; bottom: 0.75rem; right: 0.75rem;
+  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 0.1rem;
+}
+.garden-item figcaption strong, .garden-item figcaption span { background: var(--lime); padding: 0.15rem 0.6rem; border-radius: 4px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.garden-item figcaption strong { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; }
+.garden-item figcaption span { font-size: 0.88rem; }
+.garden-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-3); list-style: none; padding: 0; }
+.garden-list li { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.9rem; border-radius: 999px; background: rgba(255, 250, 240, 0.6); border: 1px solid rgba(42, 26, 14, 0.18); font-weight: 600; }
+@media (max-width: 860px) {
+  .garden-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; }
+  .garden-item, .garden-item.is-tall { grid-column: span 1; grid-row: span 1; }
+  .garden-item.is-wide { grid-column: span 2; grid-row: span 2; }
+}
+
+/* 10 ─ Lake and gallery */
+.lake { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--space-4); align-items: start; }
+.lake-photos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin-top: var(--space-3); }
+.lake-photos img { aspect-ratio: 1; width: 100%; object-fit: cover; border-radius: var(--radius); }
+.lake-text p { max-width: 52ch; margin-top: var(--space-2); }
+.map { position: relative; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); aspect-ratio: 4 / 3; background: var(--plaster-pale); }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 860px) { .lake { grid-template-columns: 1fr; } }
+
+.gallery-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--space-1); list-style: none; padding: 0; }
+.gallery-grid li:nth-child(5n + 1) { grid-column: span 2; grid-row: span 2; }
+.gallery-grid li:nth-child(10n + 6) { grid-column: 3 / span 2; }
+.gallery-grid button { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--radius); overflow: hidden; cursor: zoom-in; background: var(--plaster-pale); }
+.gallery-grid img { width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.6s var(--ease-out); }
+.gallery-grid button:hover img { transform: scale(1.04); }
+@media (max-width: 700px) { .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gallery-grid li:nth-child(10n + 6) { grid-column: span 2; } }
+
+/* 11 ─ Inquiry on the pool-turquoise ground */
+.inquiry-layout { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--space-4); align-items: start; }
+.inquiry-side h2 { margin-bottom: var(--space-2); }
+.inquiry-side > p { font-size: var(--step-1); line-height: 1.45; }
+.good-to-know { margin-top: var(--space-3); display: grid; gap: 0.55rem; list-style: none; padding: 0; }
+.good-to-know li { display: flex; gap: 0.6rem; align-items: baseline; }
+.good-to-know .icon { transform: translateY(0.18em); color: var(--ink); }
+.contact-direct { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid rgba(42, 26, 14, 0.25); display: grid; gap: 0.3rem; }
+.contact-direct a { font-weight: 700; }
+
+.form-card { background: var(--lime); border-radius: 12px; padding: clamp(1.25rem, 3vw, 2.25rem); box-shadow: var(--shadow); }
+.form-card fieldset { border: 0; padding: 0; margin: 0 0 var(--space-3); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.form-card legend { font-family: var(--font-display); font-weight: 800; font-size: var(--step-1); margin-bottom: var(--space-2); padding: 0; }
+.field { display: grid; gap: 0.3rem; align-content: start; }
+.field-full { grid-column: 1 / -1; }
+.field label { font-weight: 600; font-size: 0.95rem; }
+.field .opt { font-weight: 400; color: var(--ink-soft); }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 48px; padding: 0.6rem 0.75rem;
+  border: 1.5px solid rgba(42, 26, 14, 0.35); border-radius: var(--radius); background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible, .starter input:focus-visible { outline: none; border-color: var(--paver); box-shadow: 0 0 0 3px rgba(168, 67, 42, 0.25); }
+.field input::placeholder, .field textarea::placeholder { color: #75604c; }
+.field.has-error input, .field.has-error select { border-color: #b3261e; }
+.field-error { color: #9c1f17; font-size: 0.88rem; font-weight: 600; }
+.room-chip { display: none; align-items: center; gap: 0.5rem; grid-column: 1 / -1; padding: 0.5rem 0.75rem; border-radius: var(--radius); background: rgba(55, 182, 180, 0.18); font-weight: 600; }
+.room-chip.is-shown { display: flex; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+.form-note { font-size: 0.9rem; color: var(--ink-soft); }
+.form-status { margin-top: var(--space-2); font-weight: 600; }
+.form-status.is-error { color: #9c1f17; }
+.form-done { text-align: left; }
+.form-done h3 { font-size: var(--step-2); margin-bottom: var(--space-2); }
+.form-done[hidden] { display: none; }
+@media (max-width: 900px) { .inquiry-layout { grid-template-columns: 1fr; } }
+@media (max-width: 540px) { .form-card fieldset { grid-template-columns: 1fr; } }
+
+/* 12 ─ Photo dialog */
+.viewer {
+  width: min(100vw - 1.5rem, 1180px); max-height: calc(100svh - 1.5rem); padding: 0; border: 0; border-radius: 12px;
+  background: var(--leaf); color: var(--on-leaf); box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+}
+.viewer::backdrop { background: rgba(20, 30, 22, 0.78); }
+.viewer[open] { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); }
+.viewer-stage { position: relative; background: #12241a; display: grid; place-items: center; min-height: 50svh; }
+.viewer-stage img { max-height: calc(100svh - 6rem); width: 100%; object-fit: contain; }
+.viewer-nav { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255, 250, 240, 0.9); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.viewer-nav:hover { background: var(--lime); }
+.viewer-prev { left: 0.75rem; }
+.viewer-next { right: 0.75rem; }
+.viewer-side { padding: var(--space-4) var(--space-3) var(--space-3); overflow: auto; max-height: calc(100svh - 1.5rem); display: flex; flex-direction: column; gap: var(--space-2); }
+.viewer-side h2 { font-size: var(--step-2); }
+.viewer-side p { color: var(--on-leaf-soft); }
+.viewer-count { font-size: 0.9rem; color: var(--plaster-pale); font-weight: 600; }
+.viewer-close { position: absolute; top: 0.6rem; right: 0.6rem; z-index: 2; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--lime); color: var(--ink); cursor: pointer; display: grid; place-items: center; }
+.viewer.is-photo-only[open] { grid-template-columns: 1fr; }
+.viewer.is-photo-only .viewer-side { display: none; }
+@media (max-width: 800px) {
+  .viewer[open] { grid-template-columns: 1fr; overflow: auto; }
+  .viewer-stage { min-height: 40svh; }
+  .viewer-stage img { max-height: 60svh; }
+  .viewer-side { max-height: none; }
+}
+
+/* 13 ─ Footer: ochre plaster, ink text */
+.site-footer { background: var(--plaster); color: var(--ink); }
+.footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: var(--space-4); padding-block: var(--space-5) var(--space-4); }
+.footer-grid h2 { font-size: var(--step-1); margin-bottom: var(--space-2); }
+.footer-grid ul { list-style: none; padding: 0; display: grid; gap: 0.45rem; }
+.footer-brand p { margin-top: var(--space-2); max-width: 40ch; }
+.contact-list li { display: flex; gap: 0.6rem; align-items: baseline; }
+.contact-list .icon { transform: translateY(0.18em); color: var(--paver-deep); }
+.social { display: flex; gap: 0.6rem; margin-top: var(--space-3); }
+.social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1.5px solid rgba(42, 26, 14, 0.45); }
+.social a:hover { background: var(--ink); color: var(--plaster); border-color: var(--ink); }
+.legal { border-top: 1px solid rgba(42, 26, 14, 0.2); padding-block: var(--space-3); font-size: 0.88rem; color: var(--ink-soft); }
+@media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* 14 ─ Sub-pages: FAQ and privacy */
+.page-hero { background: var(--plaster); padding-block: var(--space-5) var(--space-4); }
+.page-hero h1 { font-size: var(--step-4); letter-spacing: -0.035em; line-height: 0.95; }
+.page-hero p { margin-top: var(--space-2); font-size: var(--step-1); max-width: 46ch; }
+.faq-list { max-width: 50rem; display: grid; gap: var(--space-1); }
+.faq-list details { background: #fff; border: 1px solid rgba(42, 26, 14, 0.15); border-radius: 10px; }
+.faq-list summary {
+  display: flex; justify-content: space-between; align-items: center; gap: var(--space-2);
+  padding: 1rem 1.2rem; cursor: pointer; list-style: none;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.12rem; line-height: 1.3;
+}
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary::after { content: ""; flex: none; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(var(--ink), var(--ink)) center / 12px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 12px no-repeat, var(--plaster); transition: transform 0.25s var(--ease-out); }
+.faq-list details[open] summary::after { transform: rotate(45deg); }
+.faq-list details p { padding: 0 1.2rem 1.1rem; max-width: 62ch; }
+.faq-contact { margin-top: var(--space-4); max-width: 50rem; }
+.prose { max-width: 70ch; }
+.prose h2 { font-size: var(--step-2); margin: var(--space-4) 0 var(--space-2); }
+.prose h3 { margin: var(--space-3) 0 var(--space-1); }
+.prose h4 { font-family: var(--font-display); font-size: 1.1rem; margin: var(--space-3) 0 var(--space-1); }
+.prose p, .prose ul { margin-bottom: var(--space-2); }
+.prose ul { padding-left: 1.2rem; }
+.prose li p { margin-bottom: 0.4rem; }
+.back-link { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; margin-bottom: var(--space-3); }
+
+/* TermsFeed cookie banner: compact, in the palette, never wider than the screen */
+#termsfeed-com---nb.termsfeed-com---nb-simple {
+  max-width: min(28rem, calc(100vw - 1.5rem)) !important; left: 0.75rem !important; bottom: 0.75rem !important; right: auto !important;
+  border-radius: 12px; box-shadow: 0 20px 50px -15px rgba(42, 26, 14, 0.5);
+}
+.termsfeed-com---palette-light.termsfeed-com---nb { background: var(--lime) !important; color: var(--ink) !important; border: 1px solid rgba(42, 26, 14, 0.15); }
+.termsfeed-com---nb .cc-nb-main-container { padding: 1.25rem 1.4rem !important; }
+.termsfeed-com---nb .cc-nb-title { font-family: var(--font-display) !important; font-weight: 800 !important; font-size: 1.2rem !important; color: var(--ink) !important; }
+.termsfeed-com---nb .cc-nb-text { font-family: var(--font-text) !important; font-size: 0.92rem !important; color: var(--ink) !important; }
+.termsfeed-com---nb .cc-nb-okagree, .termsfeed-com---nb .cc-nb-reject {
+  background: var(--paver) !important; color: var(--lime) !important; border-radius: 999px !important; padding: 0.55rem 1.1rem !important; font-family: var(--font-text) !important; font-weight: 700 !important;
+}
+.termsfeed-com---nb .cc-nb-changep { background: transparent !important; color: var(--ink) !important; border: 1.5px solid rgba(42, 26, 14, 0.45) !important; border-radius: 999px !important; padding: 0.5rem 1rem !important; font-family: var(--font-text) !important; }
+
+@media (max-width: 600px) {
+  #termsfeed-com---nb.termsfeed-com---nb-simple { left: 0.5rem !important; right: 0.5rem !important; bottom: 0.5rem !important; max-width: none !important; }
+  .termsfeed-com---nb .cc-nb-main-container { padding: 0.7rem 0.9rem !important; }
+  .termsfeed-com---nb .cc-nb-title { font-size: 0.95rem !important; margin-bottom: 0.25rem !important; }
+  .termsfeed-com---nb .cc-nb-text { font-size: 0.78rem !important; line-height: 1.35 !important; max-height: 2.7em; overflow: auto; margin-bottom: 0.5rem !important; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+  .termsfeed-com---nb .cc-nb-buttons-container { display: flex !important; gap: 0.35rem; }
+  .termsfeed-com---nb .cc-nb-buttons-container button { flex: 1 1 auto; margin: 0 !important; padding: 0.45rem 0.5rem !important; font-size: 0.78rem !important; line-height: 1.2 !important; }
+}
+
+/* 15 ─ Motion: one authored moment, the hero settling in */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo img { animation: settle 1.4s var(--ease-out) both; }
+  .hero-panel > * { animation: rise 0.9s var(--ease-out) both; }
+  .hero-panel > :nth-child(2) { animation-delay: 0.06s; }
+  .hero-panel > :nth-child(3) { animation-delay: 0.12s; }
+  .hero-panel > :nth-child(4) { animation-delay: 0.18s; }
+  .hero-panel > :nth-child(5) { animation-delay: 0.24s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .room-photo img, .gallery-grid img { transition: none; }
+}
+@keyframes settle { from { transform: scale(1.06); filter: saturate(0.85); } to { transform: none; filter: none; } }
+@keyframes rise { from { transform: translateY(14px); } to { transform: none; } }
